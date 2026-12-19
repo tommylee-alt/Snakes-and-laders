@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path
+        name="shared_apk"
+        path="shared_apk/" />
+    <cache-path
+        name="updates_cache"
+        path="updates/" />
+    <external-files-path
+        name="updates"
+        path="updates/" />
+</paths>

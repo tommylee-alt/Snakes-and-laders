@@ -1,0 +1,6 @@
+{
+  "name": "Snakes & Ladders",
+  "description": "Offline-capable Snakes & Ladders Android game with smart AI opponents, randomized traps and rewards, power-ups, custom matches, and Firebase multiplayer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

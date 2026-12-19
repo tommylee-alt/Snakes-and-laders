@@ -1,0 +1,312 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private owner-scoped player profile and progression stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID (immutable)" },
+        "publicPlayerId": { "type": "string", "description": "Unique SNL-XXXXXXXX public ID (immutable)" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "avatarId": { "type": "string" },
+        "titleId": { "type": "string" },
+        "experiencePoints": { "type": "integer" },
+        "playerLevel": { "type": "integer" },
+        "totalGames": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "losses": { "type": "integer" },
+        "draws": { "type": "integer" },
+        "longestWinningStreak": { "type": "integer" },
+        "selectedTheme": { "type": "string" },
+        "selectedPiece": { "type": "string" },
+        "selectedDiceSkin": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "publicPlayerId", "username", "experiencePoints", "playerLevel", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-PII public player card for friend lookups and online status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "publicPlayerId": { "type": "string" },
+        "username": { "type": "string" },
+        "avatarId": { "type": "string" },
+        "titleId": { "type": "string" },
+        "playerLevel": { "type": "integer" },
+        "experiencePoints": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "totalGames": { "type": "integer" },
+        "onlineStatus": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "publicPlayerId", "username", "playerLevel", "wins", "onlineStatus", "updatedAt"]
+    },
+    "PlayerIdIndex": {
+      "title": "PlayerIdIndex",
+      "description": "Unique index mapping SNL-XXXXXXXX publicPlayerId to userId.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "publicPlayerId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "publicPlayerId", "createdAt"]
+    },
+    "MatchHistoryRecord": {
+      "title": "MatchHistoryRecord",
+      "description": "Completed match record owned by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "gameMode": { "type": "string" },
+        "boardSize": { "type": "integer" },
+        "playersSummary": { "type": "string" },
+        "result": { "type": "string", "enum": ["WIN", "LOSS", "DRAW"] },
+        "winnerName": { "type": "string" },
+        "durationSeconds": { "type": "integer" },
+        "turns": { "type": "integer" },
+        "rewardsEarned": { "type": "integer" },
+        "verifiedRanked": { "type": "boolean" },
+        "playedAtClientMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "gameMode", "boardSize", "result", "winnerName", "turns", "verifiedRanked", "createdAt"]
+    },
+    "AchievementRecord": {
+      "title": "AchievementRecord",
+      "description": "User achievement progress and unlock state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "achievementId": { "type": "string" },
+        "progress": { "type": "integer" },
+        "target": { "type": "integer" },
+        "unlocked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "achievementId", "progress", "target", "unlocked", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Unlocked cosmetic inventory item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemId": { "type": "string" },
+        "itemType": { "type": "string" },
+        "unlocked": { "type": "boolean" },
+        "selected": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemId", "itemType", "unlocked", "selected", "createdAt", "updatedAt"]
+    },
+    "FriendsDoc": {
+      "title": "FriendsDoc",
+      "description": "User friends and blocked users lists.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "friendIds": { "type": "array" },
+        "blockedIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "friendIds", "blockedIds", "createdAt", "updatedAt"]
+    },
+    "FriendRequestDoc": {
+      "title": "FriendRequestDoc",
+      "description": "Friend request between two authenticated players.",
+      "type": "object",
+      "properties": {
+        "fromUserId": { "type": "string" },
+        "fromPublicId": { "type": "string" },
+        "fromUsername": { "type": "string" },
+        "toUserId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUserId", "fromPublicId", "fromUsername", "toUserId", "status", "createdAt", "updatedAt"]
+    },
+    "OnlineMatch": {
+      "title": "OnlineMatch",
+      "description": "Live multiplayer room and synchronized board state.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "roomCode": { "type": "string" },
+        "publicRoom": { "type": "boolean" },
+        "boardSize": { "type": "integer" },
+        "gameMode": { "type": "string" },
+        "themeId": { "type": "string" },
+        "gameStatus": { "type": "string", "enum": ["waiting", "playing", "finished"] },
+        "playerIds": { "type": "array" },
+        "readyPlayerIds": { "type": "array" },
+        "playersState": { "type": "array" },
+        "boardSnakes": { "type": "array" },
+        "boardLadders": { "type": "array" },
+        "boardSpecials": { "type": "array" },
+        "currentTurnIndex": { "type": "integer" },
+        "lastDiceRoll": { "type": "integer" },
+        "lastEventText": { "type": "string" },
+        "winnerId": { "type": "string" },
+        "turnNumber": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostId", "roomCode", "publicRoom", "boardSize", "gameMode", "themeId", "gameStatus", "playerIds", "readyPlayerIds", "playersState", "currentTurnIndex", "turnNumber", "createdAt", "updatedAt"]
+    },
+    "RoomCodeIndex": {
+      "title": "RoomCodeIndex",
+      "description": "Lookup index mapping 6-char room code to matchId.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "matchId": { "type": "string" },
+        "roomCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostId", "matchId", "roomCode", "createdAt"]
+    },
+    "MatchMessage": {
+      "title": "MatchMessage",
+      "description": "In-match chat message or emoji reaction.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "emojiReaction": { "type": "boolean" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "text", "emojiReaction", "memberUids", "createdAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Season leaderboard row gated by verified online match completion.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "publicPlayerId": { "type": "string" },
+        "username": { "type": "string" },
+        "avatarId": { "type": "string" },
+        "seasonId": { "type": "string" },
+        "wins": { "type": "integer" },
+        "points": { "type": "integer" },
+        "playerLevel": { "type": "integer" },
+        "lastVerifiedMatchId": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "publicPlayerId", "username", "avatarId", "seasonId", "wins", "points", "playerLevel", "lastVerifiedMatchId", "updatedAt"]
+    },
+    "PlayerReport": {
+      "title": "PlayerReport",
+      "description": "Moderation report submitted by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reportedUserId": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reportedUserId", "reason", "createdAt"]
+    },
+    "MatchPresence": {
+      "title": "MatchPresence",
+      "description": "Live per-player online heartbeat inside a multiplayer match.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "matchId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "online": { "type": "boolean" },
+        "lastSeenAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "matchId", "memberUids", "online", "lastSeenAt"]
+    },
+    "AppReleaseConfig": {
+      "title": "AppReleaseConfig",
+      "description": "Private APK release link and version metadata for direct friend distribution.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "versionCode": { "type": "integer" },
+        "versionName": { "type": "string" },
+        "apkUrl": { "type": "string" },
+        "releaseNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "versionCode", "versionName", "apkUrl", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and stats."
+    },
+    "/users/{userId}/matchHistory/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchHistoryRecord" },
+      "description": "User match history subcollection."
+    },
+    "/users/{userId}/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/AchievementRecord" },
+      "description": "User achievements subcollection."
+    },
+    "/users/{userId}/inventory/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "User cosmetic inventory subcollection."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Non-PII public profile cards."
+    },
+    "/playerIds/{publicPlayerId}": {
+      "schema": { "$ref": "#/entities/PlayerIdIndex" },
+      "description": "Unique SNL-XXXXXXXX public ID registry."
+    },
+    "/friends/{userId}": {
+      "schema": { "$ref": "#/entities/FriendsDoc" },
+      "description": "User friends and blocked IDs."
+    },
+    "/friendRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequestDoc" },
+      "description": "Pending and resolved friend requests."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/OnlineMatch" },
+      "description": "Live multiplayer matches."
+    },
+    "/roomCodes/{roomCode}": {
+      "schema": { "$ref": "#/entities/RoomCodeIndex" },
+      "description": "6-char room code index to matchId."
+    },
+    "/matches/{matchId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/MatchMessage" },
+      "description": "In-match chat and emoji reactions."
+    },
+    "/matches/{matchId}/presence/{userId}": {
+      "schema": { "$ref": "#/entities/MatchPresence" },
+      "description": "Per-player live presence heartbeat inside a match."
+    },
+    "/leaderboards/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Verified ranked leaderboard entries."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/PlayerReport" },
+      "description": "Player moderation reports."
+    },
+    "/appReleases/{releaseId}": {
+      "schema": { "$ref": "#/entities/AppReleaseConfig" },
+      "description": "Private APK distribution release metadata."
+    }
+  }
+}
